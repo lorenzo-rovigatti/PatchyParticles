@@ -275,6 +275,7 @@ void output_print_bonds(Output *output_files, System *syst, char *name) {
 		PatchyParticle *p = syst->particles + p_idx;
 		int p_n_bonds = 0;
 		char bond_line[512] = "";
+		size_t bond_line_length = 0;
 
 		cells_fill_and_get_idx_from_particle(syst, p, ind);
 
@@ -298,7 +299,11 @@ void output_print_bonds(Output *output_files, System *syst, char *name) {
 							 */
 							if(val == PATCH_BOND) {
 								p_n_bonds++;
-								sprintf(bond_line, "%s%d ", bond_line, q->index);
+								int written = snprintf(bond_line + bond_line_length, sizeof(bond_line) - bond_line_length, "%d ", q->index);
+								if(written < 0 || (size_t) written >= sizeof(bond_line) - bond_line_length) {
+									output_exit(output_files, "Particle %d has too many bonds to be printed\n", p->index);
+								}
+								bond_line_length += written;
 							}
 						}
 						q = syst->cells->next[q->index];
@@ -385,7 +390,7 @@ void output_specie_save(Output *output_files, System *syst, llint step, char *na
 
 
 void output_bsus(Output *IO, System *syst, llint step) {
-	char name[512];
+	char name[1024];
 	sprintf(name, "%s/bsus-%lld.dat", IO->sus_folder, step);
 	FILE *out = fopen(name, "w");
 	FILE *outlast=fopen("last_bsus.dat","w");

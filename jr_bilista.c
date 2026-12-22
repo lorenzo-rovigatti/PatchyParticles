@@ -47,8 +47,9 @@ void saveBilista(bilista *b,int size,FILE *pfile)
 
 void getBilista(bilista *b,int size,FILE *pfile)
 {
-	size_t status;
-	status=fread(b-1,sizeof(bilista),1+size,pfile);
+	size_t status=fread(b-1,sizeof(bilista),1+size,pfile);
+	if (status!=(size_t)(1+size))
+		fprintf(stderr,"getBilista: incomplete read (%zu of %d elements)\n",status,1+size);
 }
 
 int bilistaCompare(bilista *b1,bilista *b2,int size)

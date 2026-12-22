@@ -145,7 +145,7 @@ void calculateInteractionMap(listcell *l,interactionmap *im)
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -167,7 +167,6 @@ void calculateInteractionMap(listcell *l,interactionmap *im)
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 
@@ -356,7 +355,7 @@ int calculateSystemInteractionMap(listcell *l,interactionmap *im,jvector *pos,jv
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -382,7 +381,6 @@ int calculateSystemInteractionMap(listcell *l,interactionmap *im,jvector *pos,jv
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 
@@ -761,7 +759,7 @@ int calculateSystemInteractionMapOrdered(listcell *l,interactionmap *im,jvector 
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -787,7 +785,6 @@ int calculateSystemInteractionMapOrdered(listcell *l,interactionmap *im,jvector 
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 
@@ -1281,7 +1278,7 @@ void calculateInteractionMapWithCutoffDistance(listcell *l,interactionmap *im,jv
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -1305,7 +1302,6 @@ void calculateInteractionMapWithCutoffDistance(listcell *l,interactionmap *im,jv
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 
@@ -1661,7 +1657,7 @@ void calculateExtendedInteractionMapWithCutoffDistance(listcell *l,interactionma
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -1687,7 +1683,6 @@ void calculateExtendedInteractionMapWithCutoffDistance(listcell *l,interactionma
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 
@@ -2134,7 +2129,7 @@ void calculateInteractionMapWithCutoffDistanceOrdered(listcell *l,interactionmap
 	int neighbour;                   // Neighbour cell
 	int ix,iy,iz,alpha;              // present cell coordinates
 	int jx,jy,jz;                    // next cell coordinates
-	int kx,ky,kz;                    // previous cell coordinates
+	int ky,kz;                       // previous cell coordinates
 
 
 	nn=l->NumberCells_x*l->NumberCells_y;
@@ -2168,7 +2163,6 @@ void calculateInteractionMapWithCutoffDistanceOrdered(listcell *l,interactionmap
 		jy=(iy+1)%l->NumberCells_y;
 		jz=(iz+1)%l->NumberCells_z;
 
-		kx=module(ix-1,l->NumberCells_x);
 		ky=module(iy-1,l->NumberCells_y);
 		kz=module(iz-1,l->NumberCells_z);
 

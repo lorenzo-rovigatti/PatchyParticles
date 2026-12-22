@@ -55,8 +55,10 @@ array[j]=array[0]+j*dim-cumulant;                                              \
 
 
 #define Free2D(array)                                                          \
+do {                                                                           \
 free(array[0]);                                                                \
-free(array);
+free(array);                                                                   \
+} while (0)
 
 
 #define Matrix3D(array,dim1,dim2,dim3,type)                                    \

@@ -599,7 +599,6 @@ void system_readColorsMax(char *namefile,int *max_species,int *max_colors)
 	FILE *pfile=fopen(namefile,"r");
 
 	char line[MAX_LINE_LENGTH]="";
-	char buffer[MAX_LINE_LENGTH]="";
 
 	int maxc=0;
 	int maxp=0;
@@ -615,10 +614,7 @@ void system_readColorsMax(char *namefile,int *max_species,int *max_colors)
 
 			pch = strtok (NULL,",");
 
-			strncpy(buffer,pch,(strlen(pch)-2)*sizeof(char));
-			buffer[strlen(pch)-2]='\0';
-
-			int c2=atoi(buffer);
+			int c2=atoi(pch);
 
 
 			if (c1>maxc)
@@ -654,7 +650,6 @@ void system_readColors(char *namefile,int **colorint,int *ncolorint,int **partic
 {
 
 	char line[MAX_LINE_LENGTH]="";
-	char buffer[MAX_LINE_LENGTH]="";
 
 
 	FILE *pfile=fopen(namefile,"r");
@@ -670,10 +665,7 @@ void system_readColors(char *namefile,int **colorint,int *ncolorint,int **partic
 
 			pch = strtok (NULL,",");
 
-			strncpy(buffer,pch,(strlen(pch)-2)*sizeof(char));
-			buffer[strlen(pch)-2]='\0';
-
-			int c2=atoi(buffer);
+			int c2=atoi(pch);
 
 			colorint[c1][ncolorint[c1]]=c2;
 			ncolorint[c1]++;
@@ -698,10 +690,7 @@ void system_readColors(char *namefile,int **colorint,int *ncolorint,int **partic
 
 			pch = strtok (NULL,",");
 
-			strncpy(buffer,pch,(strlen(pch)-2)*sizeof(char));
-			buffer[strlen(pch)-2]='\0';
-
-			int c=atoi(buffer);
+			int c=atoi(pch);
 
 			particle[p][pp]=c;
 
