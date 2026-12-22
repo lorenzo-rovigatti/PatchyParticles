@@ -36,7 +36,7 @@ void AVBMC_init(input_file *input, System *syst, Output *IO) {
 	avbdata->avb_vout = syst->V - avbdata->avb_vin;
 	avbdata->avb_p = 0.5;
 	/**
-	 * the probability with which avb moves are attempted. The probability of regular rototranslations is just 1 - avb_p.
+	 * the probability with which regular rototranslations are attempted. The probability of avb moves is just 1 - avb_p.
 	 */
 	getInputDouble(input, "avb_p", &avbdata->avb_p, 0);
 }
